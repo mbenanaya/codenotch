@@ -3,7 +3,7 @@
 ![Codenotch](docs/design/codenotch-banner.png)
 
 [![CI](https://github.com/vinzdg/codenotch/actions/workflows/ci.yml/badge.svg)](https://github.com/vinzdg/codenotch/actions/workflows/ci.yml)
-![Platform](https://img.shields.io/badge/platform-macOS%2026%2B-black)
+![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-black)
 ![Swift](https://img.shields.io/badge/swift-5-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -21,43 +21,31 @@ two never disagree.
 
 ## Download
 
-[![Download for macOS](docs/design/download-macos.svg)](../../releases/latest/download/Codenotch.dmg)
+[![Download for Ubuntu](docs/design/download-ubuntu.svg)](https://github.com/mbenanaya/codenotch/releases/download/linux-v1.26.0/Codenotch_1.26.0.deb)
 
-That button is the disk image itself, not the page it sits on — the asset is
-named `Codenotch.dmg` in every release, so `releases/latest/download/` always
-resolves to the newest one and the link never needs updating. Signed,
-notarized, and updating itself from then on. Take this one unless you have a
-reason not to; the [release page](../../releases/latest) has the notes.
-
-To try unreleased `main` without an Xcode install, the [preview
-build](../../releases/tag/preview) is rebuilt from every commit, and the
-Package workflow keeps a per-commit disk image on each of its
-[runs](../../actions/workflows/package.yml). Neither is notarized — they are
-ad-hoc signed, because the Developer ID certificate exists on one machine — so
-macOS quarantines the download. Clear the flag once, after dragging the app to
-Applications:
+That button is the Debian package itself (amd64), not the page it sits on — built from the
+Rust/Tauri 2 port in [`windows/`](windows/README.md) by the [Linux deb workflow](../../actions/workflows/linux-deb.yml).
+The [release page](https://github.com/mbenanaya/codenotch/releases/tag/linux-v1.26.0) has the notes.
+Install it with:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/Codenotch.app
+sudo apt install ./Codenotch_1.26.0.deb
 ```
 
-If macOS says the app is *damaged*, that is the quarantine flag rather than a bad download — run the command above.
-
-Universal binary. macOS 15 or later. To build and install a copy from source
-instead, see [Building](#building).
+It also installs the session hook as `/usr/bin/codenotch-hook`. On Wayland the notch runs through
+XWayland, so XWayland must be available.
 
 ## Windows
 
-[![Download for Windows](docs/design/download-windows.svg)](../../releases/latest/download/Codenotch-Setup.exe)
+[![Download for Windows](docs/design/download-windows.svg)](https://github.com/vinzdg/codenotch/releases/latest/download/Codenotch-Setup.exe)
 
 A Windows port — Rust/Tauri 2, same design and providers — lives in [`windows/`](windows/README.md).
-The button is the installer itself, named `Codenotch-Setup.exe` in every release for the same
-reason the dmg keeps one name. It installs for the current user without administrator rights,
-and fetches WebView2 if Windows does not already have it.
+The button is the installer itself, named `Codenotch-Setup.exe` in every upstream release. It
+installs for the current user without administrator rights, and fetches WebView2 if Windows does
+not already have it.
 
 The installer is not code-signed, so the first time it runs SmartScreen says *Windows protected
-your PC*. Choose **More info**, then **Run anyway**. Every Windows change also leaves an
-installer on its [Windows Package run](../../actions/workflows/windows-package.yml).
+your PC*. Choose **More info**, then **Run anyway**.
 
 ## Connect your phone
 
