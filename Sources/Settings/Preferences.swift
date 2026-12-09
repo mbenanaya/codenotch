@@ -7,6 +7,14 @@ import os
 @MainActor
 final class Preferences: ObservableObject {
     static let showUsagePaceKey = "showUsagePace"
+    /// Codedock: the pill beside the Dock that types into a running Claude
+    /// Code session. Off unless chosen — it floats over the desktop and asks
+    /// for Accessibility, neither of which belongs to someone who has not.
+    static let codedockKey = "codedockEnabled"
+    /// Which side of the Dock Codedock sits on: "right" (the default) or "left".
+    static let codedockSideKey = "codedockSide"
+    /// Codedock's colour: "dark" (the default) or "dock", the Dock's glass.
+    static let codedockLookKey = "codedockLook"
     /// Beside `showUsagePaceKey` rather than inside `Keys`: the tooltip card
     /// reads it straight from the store, and `Keys` is private.
     static let showsRemainingInNotchKey = "showsRemainingInNotch"
@@ -249,6 +257,18 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(showUsagePace, forKey: Self.showUsagePaceKey) }
     }
 
+    @Published var codedockEnabled: Bool {
+        didSet { defaults.set(codedockEnabled, forKey: Self.codedockKey) }
+    }
+
+    @Published var codedockLook: String {
+        didSet { defaults.set(codedockLook, forKey: Self.codedockLookKey) }
+    }
+
+    @Published var codedockOnLeft: Bool {
+        didSet { defaults.set(codedockOnLeft ? "left" : "right", forKey: Self.codedockSideKey) }
+    }
+
     /// Whether pointing at a ring, or opening the menu bar's menu, refuses every
     /// reading a provider is holding and asks the provider itself.
     ///
@@ -274,6 +294,11 @@ final class Preferences: ObservableObject {
     /// window, for every provider that has both. See `WeeklyHeadline`.
     @Published var weeklyHeadline: Bool {
         didSet { defaults.set(weeklyHeadline, forKey: Keys.weeklyHeadline) }
+    }
+
+    /// The ring leads with the fullest limit a provider reports instead of the one it declares.
+    @Published var fullestLimitHeadline: Bool {
+        didSet { defaults.set(fullestLimitHeadline, forKey: Keys.fullestLimitHeadline) }
     }
 
     /// Whether Spark and code-review Codex windows appear in the hover card.
@@ -852,6 +877,7 @@ final class Preferences: ObservableObject {
         static let manualProviderSchedule = "manualProviderSchedule"
         static let minimaxRegion = "minimaxRegion"
         static let qoderRegion = "qoderRegion"
+        static let fullestLimitHeadline = "fullestLimitHeadline"
         static let antigravityHeadlineLimit = "antigravityHeadlineLimit"
         static let antigravityHeadlineModel = "antigravityHeadlineModel"
         static let deepSeekPricingEnabled = "deepSeekPricingEnabled"
@@ -1264,6 +1290,9 @@ final class Preferences: ObservableObject {
         self.resetTimeFormat = defaults.string(forKey: Keys.resetTimeFormat)
             .flatMap(ResetTimeFormat.init(rawValue:)) ?? .automatic
         self.showUsagePace = defaults.bool(forKey: Self.showUsagePaceKey)
+        self.codedockEnabled = defaults.bool(forKey: Self.codedockKey)
+        self.codedockOnLeft = defaults.string(forKey: Self.codedockSideKey) == "left"
+        self.codedockLook = defaults.string(forKey: Self.codedockLookKey) ?? "dark"
         // Off by default: see the property. A request spent on every look is a
         // choice, and on a rate-limited provider it can cost freshness rather
         // than buy it.
@@ -1273,6 +1302,7 @@ final class Preferences: ObservableObject {
         self.claudeDailyPaceRing = defaults.bool(forKey: Keys.claudeDailyPaceRing)
         // Off by default for the same reason: it changes what every ring means.
         self.weeklyHeadline = defaults.bool(forKey: Keys.weeklyHeadline)
+        self.fullestLimitHeadline = defaults.bool(forKey: Keys.fullestLimitHeadline)
         self.showCodexExtraLimits = Self.storedShowCodexExtraLimits(defaults: defaults)
         self.deepSeekPricingEnabled = defaults.object(forKey: Keys.deepSeekPricingEnabled) as? Bool ?? true
         if let data = defaults.data(forKey: Keys.deepSeekPricingSchedule),

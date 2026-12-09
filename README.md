@@ -21,15 +21,15 @@ two never disagree.
 
 ## Download
 
-[![Download for Ubuntu](docs/design/download-ubuntu.svg)](https://github.com/mbenanaya/codenotch/releases/download/linux-v1.26.0/Codenotch_1.26.0.deb)
+[![Download for Ubuntu](docs/design/download-ubuntu.svg)](https://github.com/mbenanaya/codenotch/releases/download/linux-v1.27.0/Codenotch_1.27.0.deb)
 
 That button is the Debian package itself (amd64), not the page it sits on — built from the
 Rust/Tauri 2 port in [`windows/`](windows/README.md) by the [Linux deb workflow](../../actions/workflows/linux-deb.yml).
-The [release page](https://github.com/mbenanaya/codenotch/releases/tag/linux-v1.26.0) has the notes.
+The [release page](https://github.com/mbenanaya/codenotch/releases/tag/linux-v1.27.0) has the notes.
 Install it with:
 
 ```sh
-sudo apt install ./Codenotch_1.26.0.deb
+sudo apt install ./Codenotch_1.27.0.deb
 ```
 
 It also installs the session hook as `/usr/bin/codenotch-hook`. On Wayland the notch runs through
